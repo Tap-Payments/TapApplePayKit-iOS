@@ -307,12 +307,12 @@ import enum CommonDataModelsKit_iOS.TapCurrencyCode
 let myTapApplePayRequest:TapApplePayRequest = .init()
 let tapApplePay:TapApplePay = .init()
 // Set your tap keys if you need to generate TAP token for apple pay raw token
-TapApplePay.secretKey = .init(sandbox: "sk_test_XXXXXXXXXXXXXXXXXXXXXXX", production: "sk_live_XXXXXXXXXXXXXXXXXXXXXXX")
+TapApplePay.secretKey = .init(sandbox: "pk_test_XXXXXXXXXXXXXXXXXXXXXXX", production: "pk_live_XXXXXXXXXXXXXXXXXXXXXXX")
 // Set your sdk environment if you need to generate TAP token for apple pay raw token
 TapApplePay.sdkMode = .sandbox
 	
 // Fill in the required data for your transaction to the TapApplePayRequest object
-myTapApplePayRequest.build(with: .US, paymentNetworks: [.Amex,.Visa,.MasterCard], paymentItems: [PKPaymentSummaryItem(label: "My Best Seller", amount: 10)], paymentAmount: 10, currencyCode: .USD, merchantID:"merchant.tap.gosell")
+myTapApplePayRequest.build(paymentNetworks: [.Amex,.Visa,.MasterCard], paymentItems: [PKPaymentSummaryItem(label: "My Best Seller", amount: 10)], paymentAmount: 10, currencyCode: .USD, merchantID:"merchant.tap.gosell")
 // PS : you can use the default parameters and just pass the amount and merchant id as follows:
 myTapApplePayRequest.build(paymentAmount: 10, merchantID: "merchant.tap.gosell")
 
