@@ -134,7 +134,7 @@
                     </view>
                     <navigationItem key="navigationItem" title="Essential" id="bmf-Jp-xnH">
                         <barButtonItem key="rightBarButtonItem" style="plain" id="2cj-pI-SRt">
-                            <button key="customView" opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" id="0fu-Jp-6sE">
+                            <button key="customView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" id="0fu-Jp-6sE">
                                 <rect key="frame" x="302" y="2" width="92" height="40.5"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
