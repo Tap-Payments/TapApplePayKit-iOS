@@ -12,9 +12,12 @@ A SDK that provides an interface to show, process and authorize Pay in your a
 
 To use the SDK the following requirements must be met:
 
-1. **Xcode 11.0** or newer
-2. **Swift 4.2** or newer (preinstalled with Xcode)
-3. Deployment target SDK for the app: **iOS 12.0** or later
+| | Version |
+|---|---|
+| Latest release | **1.0.35** with Swift Package Manager. CocoaPods stays on **1.0.34**: CocoaPods trunk became read-only in December 2026. |
+| Minimum iOS | 15.0 |
+| Xcode | 15 or later |
+| Tested with | Xcode 27.1, iOS 27.0 simulator |
 
 
 
@@ -33,10 +36,10 @@ $ gem install cocoapods
 
 ### Podfile
 
-To integrate goSellSDK into your Xcode project using CocoaPods, specify it in your `Podfile`:
+To integrate TapApplePayKit-iOS into your Xcode project using CocoaPods, specify it in your `Podfile`:
 
 ```
-platform :ios, '12.0'
+platform :ios, '15.0'
 use_frameworks!
 
 source 'https://github.com/CocoaPods/Specs.git'
@@ -53,6 +56,24 @@ Then, run the following command:
 ```
 $ pod update
 ```
+
+CocoaPods installs TapApplePayKit-iOS 1.0.34: CocoaPods trunk became read-only in December 2026 and accepts no newer versions. Some of its pods still declare iOS 11 or 12 while their dependencies require iOS 15, so on Xcode versions that accept those targets the build can fail with `compiling for iOS 12.0, but module '...' has a minimum deployment target of iOS 15.0`. Raise every pod to iOS 15 in your `Podfile`:
+
+```ruby
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      if config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < 15.0
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      end
+    end
+  end
+end
+```
+
+### Installation with Swift Package Manager
+
+In Xcode choose File → Add Package Dependencies, enter `https://github.com/Tap-Payments/TapApplePayKit-iOS.git`, choose **Up to Next Major Version** from `1.0.35`, and add the `TapApplePayKit_iOS` library. No extra setup is needed.
 
 ## iOS 17.0+
 
