@@ -12,9 +12,12 @@ A SDK that provides an interface to show, process and authorize Pay in your a
 
 To use the SDK the following requirements must be met:
 
-1. **Xcode 11.0** or newer
-2. **Swift 4.2** or newer (preinstalled with Xcode)
-3. Deployment target SDK for the app: **iOS 15.0** or later
+| | Version |
+|---|---|
+| Latest release | **1.0.35** with Swift Package Manager. CocoaPods stays on **1.0.34**: CocoaPods trunk became read-only in December 2026. |
+| Minimum iOS | 15.0 |
+| Xcode | 15 or later |
+| Tested with | Xcode 27.1, iOS 27.0 simulator |
 
 
 
@@ -33,7 +36,7 @@ $ gem install cocoapods
 
 ### Podfile
 
-To integrate goSellSDK into your Xcode project using CocoaPods, specify it in your `Podfile`:
+To integrate TapApplePayKit-iOS into your Xcode project using CocoaPods, specify it in your `Podfile`:
 
 ```
 platform :ios, '15.0'
@@ -70,7 +73,7 @@ end
 
 ### Installation with Swift Package Manager
 
-In Xcode choose File → Add Package Dependencies, enter `https://github.com/Tap-Payments/TapApplePayKit-iOS.git`, and add the `TapApplePayKit_iOS` library. Swift Package Manager gets the latest version, which needs no extra setup.
+In Xcode choose File → Add Package Dependencies, enter `https://github.com/Tap-Payments/TapApplePayKit-iOS.git`, choose **Up to Next Major Version** from `1.0.35`, and add the `TapApplePayKit_iOS` library. No extra setup is needed.
 
 ## iOS 17.0+
 
