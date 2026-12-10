@@ -3,15 +3,15 @@
 # Runs on a GitHub macOS runner with Xcode 16, because newer Xcode versions only build for
 # iOS 15+ and fail `pod trunk push` validation on the dependencies' lower deployment targets.
 #
-# Triggered by pushing a version tag (ex 1.0.34), or manually for an existing tag.
+# Runs only when started by hand for an existing tag. CocoaPods trunk became read-only on
+# 2 December 2026 and refuses new versions, so it no longer runs on every version tag, where it
+# could only fail. Swift Package Manager users get a release from the tag alone. Start it by
+# hand only if CocoaPods accepts the version (for example as an emergency exception).
 # Needs the COCOAPODS_TRUNK_TOKEN repository secret (the trunk.cocoapods.org password in ~/.netrc).
 
 name: Publish CocoaPod
 
 on:
-  push:
-    tags:
-      - '[0-9]+.[0-9]+.[0-9]+'
   workflow_dispatch:
     inputs:
       tag:
