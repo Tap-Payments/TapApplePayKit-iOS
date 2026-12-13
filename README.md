@@ -8,6 +8,15 @@ A SDK that provides an interface to show, process and authorize Pay in your a
 
 ![Tap Apple Pay Kit Demo](demo.gif)
 
+- [Requirements](#requirements)
+- [Installation](#installation)
+  - [Using more than one Tap SDK](#using-more-than-one-tap-sdk)
+- [iOS 17.0+](#ios-170)
+- [Features](#features)
+- [Models](#models)
+- [Controllers](#controllers)
+- [Examples](#examples)
+
 ## Requirements
 
 To use the SDK the following requirements must be met:
@@ -17,11 +26,12 @@ To use the SDK the following requirements must be met:
 | Latest release | **1.0.35**, with Swift Package Manager or with CocoaPods from [Tap's spec repo](#podfile). CocoaPods trunk, which became read-only in December 2026, stops at **1.0.34**. |
 | Minimum iOS | 15.0 |
 | Xcode | 15 or later |
-| Tested with | Xcode 27.1, iOS 27.0 simulator |
 
 
 
 ## Installation
+
+### Using more than one Tap SDK
 
 > [!IMPORTANT]
 > If your app also uses Card-iOS or Checkout-IOS, add all of Tap's SDKs the same way: all with Swift Package Manager, or all with CocoaPods. All three use `TapCardVlidatorKit-iOS`, so with a mix the app gets it twice.
