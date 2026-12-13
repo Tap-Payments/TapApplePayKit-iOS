@@ -10,7 +10,8 @@ A SDK that provides an interface to show, process and authorize Pay in your a
 
 - [Requirements](#requirements)
 - [Installation](#installation)
-  - [Using more than one Tap SDK](#using-more-than-one-tap-sdk)
+  - [Using more than one Tap SDK](MULTIPLE_TAP_SDKS.md)
+  - [Pods with a minimum below iOS 15](PODS_BELOW_IOS_15.md)
 - [iOS 17.0+](#ios-170)
 - [Features](#features)
 - [Models](#models)
@@ -31,10 +32,8 @@ To use the SDK the following requirements must be met:
 
 ## Installation
 
-### Using more than one Tap SDK
-
 > [!IMPORTANT]
-> If your app also uses Card-iOS or Checkout-IOS, add all of Tap's SDKs the same way: all with Swift Package Manager, or all with CocoaPods. All three use `TapCardVlidatorKit-iOS`, so with a mix the app gets it twice.
+> If your app also uses Card-iOS or Checkout-IOS, add all of Tap's SDKs the same way. See [Using more than one Tap SDK](MULTIPLE_TAP_SDKS.md).
 
 ------
 
@@ -76,19 +75,7 @@ $ pod install --repo-update
 | Tap spec repo and trunk, as above | **1.0.35**, the latest |
 | None (trunk only) | 1.0.34, the last version on trunk |
 
-Some of its pods still declare iOS 11 or 12 while their dependencies require iOS 15, so on Xcode versions that accept those targets the build can fail with `compiling for iOS 12.0, but module '...' has a minimum deployment target of iOS 15.0`. Raise every pod to iOS 15 in your `Podfile`:
-
-```ruby
-post_install do |installer|
-  installer.pods_project.targets.each do |target|
-    target.build_configurations.each do |config|
-      if config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < 15.0
-        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
-      end
-    end
-  end
-end
-```
+Some of its pods still declare iOS 11 or 12 while their dependencies require iOS 15. If the build fails with `compiling for iOS 12.0, but module '...' has a minimum deployment target of iOS 15.0`, see [Pods with a minimum below iOS 15](PODS_BELOW_IOS_15.md).
 
 ### Installation with Swift Package Manager
 
