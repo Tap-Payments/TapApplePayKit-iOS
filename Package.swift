@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "TapApplePayKit-iOS",
     platforms: [
-        .iOS(.v12)
+        .iOS(.v15)
     ],
     products: [
         .library(
@@ -13,8 +13,8 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/Tap-Payments/CommonDataModelsKit-iOS.git", from: "1.0.150"),
-        .package(url: "https://github.com/Tap-Payments/TapNetworkKit-iOS.git", from: "1.0.18"),
+        .package(url: "https://github.com/Tap-Payments/CommonDataModelsKit-iOS.git", from: "1.0.151"),
+        .package(url: "https://github.com/Tap-Payments/TapNetworkKit-iOS.git", from: "1.0.19"),
         .package(url: "https://github.com/Tap-Payments/TapApplicationV2.git", from: "0.0.6"),
         .package(url: "https://github.com/Tap-Payments/TapCardVlidatorKit-iOS.git", from: "1.0.25")
     ],

@@ -16,7 +16,7 @@ Pod::Spec.new do |spec|
   #
 
   spec.name         = "TapApplePayKit-iOS"
-  spec.version      = "1.0.34"
+  spec.version      = "1.0.35"
   spec.summary      = "Provide an interface and an easy wrapper for Apple Pay functionalities."
 
   # This description is used to generate tags and improve search results.
@@ -72,7 +72,7 @@ Go all the way until Apple Pay tokenisation data."
   #
 
   # spec.platform     = :ios
-  spec.platform     = :ios, "12.0"
+  spec.platform     = :ios, "15.0"
   spec.swift_versions = '4.2'
 
   #  When using multiple platforms
